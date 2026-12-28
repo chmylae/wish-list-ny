@@ -1,0 +1,213 @@
+<!DOCTYPE html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Мой новогодний вишлист</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#133b39;color:#153e35;font:16px/1.45 "Segoe UI",Arial,sans-serif}
+#night{position:fixed;inset:0;pointer-events:none;background:linear-gradient(#092f37,#235b5c 47%,#8dbab3 77%,#fbd7cf)}
+#night svg{width:100%;height:100%}
+main{position:relative;width:min(560px,94%);min-height:100svh;display:flex;flex-direction:column;justify-content:center;margin:auto;padding:20px 0 32px}
+#bird{width:148px;margin:0 auto -16px;position:relative}
+article{background:#fffdf9;border-radius:30px;padding:29px 34px 24px;box-shadow:0 20px 55px #001d2744;text-align:center}
+h1{font:700 clamp(2rem,6vw,2.7rem)/1.14 Georgia,serif;letter-spacing:-.04em;margin:0}
+p{margin:9px auto 20px;color:#50675e;text-wrap:balance}
+button,input,textarea{font:inherit;color:inherit;min-width:0}
+button{display:inline-flex;justify-content:center;align-items:center;gap:7px;border:none;background:transparent;font-weight:600;cursor:pointer;border-radius:13px;padding:10px}
+button:focus-visible,input:focus,textarea:focus{outline:3px solid #eb97ab;outline-offset:2px}
+button:disabled{cursor:default;opacity:.55}
+button:not(:disabled):hover{filter:brightness(.94);background-color:#e0f3e9}
+svg{display:block;flex:none}
+form{background:#f7f1ec;border-radius:19px;padding:14px;text-align:left}
+input,textarea{display:block;width:100%;background:#fff;border-radius:12px;border:1px solid #d7dcd6;padding:12px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#737570}
+label{display:block;font-weight:600;margin-bottom:6px}
+#extra label{font-size:.91rem;margin-top:10px}
+#extra small{font-weight:400;color:#53675e;font-size:.875rem}
+.actions{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:10px}
+#more{font-size:.92rem;padding:9px 3px;color:#3b5a51}
+#add,#add:hover{background:#1a624f;color:white;padding:11px 18px}
+#cancel{display:block;margin:6px auto 0}
+[hidden]{display:none!important}
+#ideas{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:13px 0}
+#ideas button{border:1px solid #cfdfd6;background:white;border-radius:22px;padding:8px 12px;font-size:.9rem;font-weight:500}
+#ideas button:before{content:'+';color:#30705a;font-weight:bold}
+#ideas button:hover{background:#edf9f1}
+header{display:flex;justify-content:space-between;align-items:center;margin:23px 0 11px}
+h2{margin:0;font-size:1.18rem;letter-spacing:-.02em}
+#count{font-size:.9rem;color:#356150;background:#e4f2e9;padding:3px 10px;border-radius:18px}
+#empty{padding:14px 8px;border:1.5px dashed #e6c1bc;color:#775850;border-radius:17px;display:flex;align-items:center;gap:13px;justify-content:center;background:#fff6f3;font-size:.94rem}
+.row{display:flex;gap:5px;align-items:center;text-align:left;background:#fff;border:1px solid #e4e7df;border-radius:16px;padding:9px 7px;margin-bottom:8px}
+.item{flex:1;min-width:0;overflow-wrap:anywhere;white-space:pre-wrap}
+.item small,.item a{display:block;font-size:.9rem;color:#53675e;margin-top:2px}
+a{color:#19644c}
+.row button{padding:9px;min-height:42px}
+.row button:first-child{color:#bb5369}
+[aria-pressed=true] svg{fill:#ec647e;color:#ec647e}
+#status{color:#953f4d;font-size:.96rem;overflow-wrap:anywhere}
+#status:not(:empty){margin-top:10px}
+#send,#send:hover{margin:17px auto 9px;width:100%;background:#155746;color:white;padding:15px;font-size:1.04rem;border-radius:15px}
+#privacy,#hint{font-size:.9rem;color:#556e64;margin:0}
+#hint{margin-top:10px}#done{padding:18px 0}#done button,#undo{color:#17634e;text-decoration:underline}
+@media(max-width:520px){main{padding:10px 0 22px}#bird{width:125px;margin-bottom:-13px}article{padding:26px 14px 19px;border-radius:24px}form{padding:11px}#more{font-size:.875rem}#add{padding:11px 13px}#ideas button{padding:8px 11px}p{margin-bottom:15px}header{margin-top:18px}#empty{padding:10px}#ideas{gap:6px}}
+@media(max-width:370px){.actions{flex-wrap:wrap}#add{flex:1}#more{font-size:.86rem}.row{padding:6px 1px;gap:0}}
+</style>
+<div id="night" aria-hidden="true"><svg viewBox="0 0 1440 900" preserveAspectRatio="none" id="sky">
+<defs><radialGradient id="glow"><stop stop-color="#ffddaa" stop-opacity=".55"/><stop offset="1" stop-color="#ffddaa" stop-opacity="0"/></radialGradient>
+<g id="pine"><path fill="currentColor" d="M0 0L-40 103 -22 98 -65 174 -39 169 -95 266Q0 244 95 266L43 169 65 174 22 98 40 103Z"/><path fill="#e8f7f4" d="M0 0L-40 103Q-34 111 -16 95Q0 103 9 77L40 103ZM-29 110L-65 174Q-54 184 -25 157Q-6 169 4 140L24 159 9 113Q-7 138 -29 110M-50 182L-95 266Q-83 275 -50 247Q-35 258 -10 223L9 240 -4 191Q-26 213 -50 182"/></g>
+</defs></svg></div>
+<main>
+<svg id="bird" viewBox="0 0 200 152" aria-hidden="true">
+<g stroke-linejoin="round">
+<path fill="#171b3c" d="M34 142Q28 126 44 81C33 4 161 3 156 84Q173 129 163 142"/>
+<ellipse fill="#fff5e9" cx="100" cy="127" rx="47" ry="36"/>
+<path fill="#fff5e9" d="M100 59C58 18 22 99 99 102C179 101 142 19 100 59"/>
+<g fill="#252038"><circle cx="76" cy="72" r="5"/><circle cx="124" cy="72" r="5"/></g>
+<path stroke="white" stroke-width="3" stroke-linecap="round" d="M75 70h.3M123 70h.3"/>
+<path fill="#ffae35" d="M89 80Q100 71 111 80Q100 96 89 80"/>
+<g fill="#ffa7a2"><ellipse cx="66" cy="83" rx="9" ry="5"/><ellipse cx="134" cy="83" rx="9" ry="5"/></g>
+<path fill="#dd334d" d="M43 46Q49 -8 121 10Q158 17 158 49Q91 26 43 46"/>
+<path stroke="#fff6e8" stroke-width="17" fill="none" stroke-linecap="round" d="M45 45Q102 25 155 47"/><circle fill="#fff6e8" cx="135" cy="16" r="16"/>
+<path stroke="#ef4858" stroke-width="19" fill="none" stroke-linecap="round" d="M46 97Q100 116 154 97M139 107l23 34"/>
+<path stroke="#ffbf95" stroke-width="6" d="M60 92l-5 18M75 96l-4 18M149 118l-15 10"/>
+<path fill="#252744" d="M38 101Q-10 151 65 144Q81 141 67 124ZM162 101Q210 151 135 144Q119 141 133 124Z"/>
+<path fill="#ee425e" d="M100 151C33 113 82 89 100 114C120 89 166 115 100 151"/><path stroke="#ff9eaa" stroke-width="5" stroke-linecap="round" fill="none" d="M77 121q0-7 7-8"/>
+</g></svg>
+<article>
+<div id="editor">
+<h1>Мой вишлист</h1>
+<p>Жаным, напиши, что хочешь на Новый год. А что окажется под ёлкой, узнаешь потом ❤️</p>
+<form>
+<label for="name">Моё желание</label>
+<input id="name" required maxlength="140" placeholder="Например, тёплая ушанка" autocomplete="off">
+<div id="extra" hidden>
+<label for="link">Ссылка <small>по желанию</small></label>
+<input id="link" inputmode="url" placeholder="https://…" maxlength="1800" autocomplete="off">
+<label for="note">Подробности <small>по желанию</small></label>
+<textarea id="note" rows="2" maxlength="400" placeholder="Цвет, размер или что-то важное"></textarea>
+</div>
+<div class="actions"><button id="more" type="button" aria-controls="extra" aria-expanded="false">Ссылка и детали</button><button id="add">＋ Добавить</button></div>
+<button type="button" id="cancel" hidden>Отменить правки</button>
+<div id="error" role="alert"></div>
+</form>
+<div id="ideas" aria-label="Быстрые идеи"></div>
+<header><h2>Мои желания</h2><span id="count">0</span></header>
+<div id="empty">
+<svg width="46" height="46" viewBox="0 0 90 80" aria-hidden="true"><g transform="rotate(-8 45 38)"><rect x="16" y="28" width="58" height="44" rx="6" fill="#cf546b"/><rect x="12" y="24" width="66" height="16" rx="4" fill="#f7828b"/><path fill="none" stroke="#ffb850" stroke-width="6" d="M46 24Q24 27 27 13T46 24Q57 1 64 12T46 24"/><path fill="#ffe19c" d="M40 24h11v48H40z"/></g></svg>
+<span>Добавь первое желание или выбери идею выше</span></div>
+<div id="list"></div>
+<p id="hint" hidden>Нажми на сердечко рядом с тем, что хочется больше всего.</p>
+<div id="status" role="status"></div>
+<button id="copy" hidden>Скопировать список</button><button id="send" disabled>Отправить вишлист</button>
+<p id="privacy">Список увижу только я, когда ты его отправишь.</p>
+</div>
+<div id="done" hidden><h1 tabindex="-1">Вишлист доставлен ❤️</h1><p>Спасибо, жаным! Теперь мой ход.</p><button id="again">Дополнить список</button></div>
+</article></main>
+<script>
+const $=s=>document.querySelector(s)
+let seed=824,rand=()=> (seed=seed*16807%2147483647)/2147483647
+if(innerWidth<650)$('#sky').setAttribute('viewBox','440 0 560 900');let scene=''
+for(let j=0;j<3;j++){
+scene+='<path fill="'+['#91b9b8','#bddfdc','#ecfaf8'][j]+'" d="M0 '+(525+j*130)+' Q360 '+(740+j*70)+' 800 '+(590+j*100)+'T1440 '+(545+j*130)+'V900H0Z"/>'
+for(let x=-20;x<1520;x+=35+rand()*85){
+let scale=(.25+rand()*.55)*(1+j*.45)
+scene+='<use href="#pine" color="'+['#65948c','#366c66','#124543'][j]+'" transform="translate('+x+' '+(650+135*j-scale*250+rand()*40)+') scale('+scale+')"/>'
+}}
+for(let j=0;j<370;j++)scene+='<circle cx="'+rand()*1440+'" cy="'+rand()*900+'" r="'+(.7+rand()**4*3.6)+'" fill="white" opacity="'+(.25+rand()*.75)+'"/>'
+$('#sky').insertAdjacentHTML('beforeend',scene)
+</script><script>
+const icons={heart:'M12 21S2 15 2 8.5C2 2 10 2 12 7C14 2 22 2 22 8.5C22 15 12 21 12 21Z',edit:'M4 16L17 3L21 7L8 20L3 21Z M14 6L18 10',remove:'M4 6H20M9 6V3H15V6M6 7L7 21H17L18 7M10 10V17M14 10V17',link:'M9 15L15 9M7 12L5 14A4 4 0 0 0 11 20L14 17M10 7L13 4A4 4 0 0 1 19 10L17 12',mail:'M2 5H22V19H2ZM2 5L12 13L22 5'}
+const icon=k=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'
+const el=(tag,t='')=>{let e=document.createElement(tag);e.textContent=t;return e}
+const nameField=$('#name'),urlField=$('#link'),note=$('#note'),send=$('#send'),statusBox=$('#status'),form=$('form')
+let items=[],editing=null,ref=crypto.randomUUID(),sent=false
+const key='winter-list-v1'
+try{
+const saved=JSON.parse(sessionStorage.getItem(key))
+if(saved&&Array.isArray(saved.items)){items=saved.items;ref=saved.ref;sent=saved.sent}
+}catch{}
+function save(){try{sessionStorage.setItem(key,JSON.stringify({items,ref,sent}))}catch{}}
+function details(open){
+$('#extra').hidden=!open;$('#more').setAttribute('aria-expanded',open)
+$('#more').innerHTML=icon('link')+(open?'Скрыть детали':'Ссылка и детали')
+}
+function resetForm(){
+form.reset();editing=null;details(false);$('#add').textContent='＋ Добавить';$('#cancel').hidden=true;$('#error').textContent=''
+}
+$('#cancel').onclick=()=>{resetForm();draw()}
+$('#more').onclick=()=>details($('#extra').hidden)
+function action(k,title,fn){
+let b=el('button');b.innerHTML=icon(k);b.title=title;b.setAttribute('aria-label',title);b.onclick=fn;return b
+}
+function changed(){ref=crypto.randomUUID();sent=false;save();statusBox.replaceChildren();draw()}
+function edit(x){
+if(editing!==null||[nameField,urlField,note].some(e=>e.value.trim())){statusBox.textContent='Сначала сохрани текущее желание или отмени правки.';$('#cancel').hidden=false;form.scrollIntoView({block:'center'});$('#error').textContent=statusBox.textContent;return}
+editing=x;nameField.value=x.name;urlField.value=x.link;note.value=x.note;details(true)
+$('#add').textContent='Сохранить';$('#cancel').hidden=false;statusBox.textContent='';draw()
+form.scrollIntoView({block:'center'});nameField.focus()
+}
+function draw(){
+$('#copy').hidden=true
+$('#count').textContent=items.length
+$('#empty').hidden=items.length>0;$('#hint').hidden=!items.length
+$('#list').replaceChildren();$('#ideas').replaceChildren()
+for(let idea of ['Свидание','Украшение','Поездка','Сертификат','Вечер кино']){
+if(items.some(x=>x.name.toLowerCase()===idea.toLowerCase()))continue
+let b=el('button',idea);b.onclick=()=>{items.push({name:idea,link:'',note:'',fav:false});changed()};$('#ideas').append(b)
+}
+$('#ideas').hidden=!!editing||items.length>2
+for(let x of items){
+let row=el('div');row.className='row'
+let heart=action('heart','Очень хочу — '+x.name,()=>{x.fav=!x.fav;changed()})
+heart.setAttribute('aria-pressed',x.fav)
+let body=el('div');body.className='item';body.append(el('strong',x.name))
+if(x.note)body.append(el('small',x.note))
+if(x.link&&/^https?:\/\//i.test(x.link)){
+let a=el('a',new URL(x.link).hostname);a.href=x.link;a.target='_blank';a.rel='noopener noreferrer';body.append(a)}
+let del=action('remove','Удалить — '+x.name,()=>{
+let index=items.indexOf(x);items.splice(index,1);if(x===editing)resetForm();changed()
+let undo=el('button','Вернуть');undo.id='undo';undo.onclick=()=>{items.splice(index,0,x);changed()};statusBox.append('Желание удалено. ',undo)
+})
+row.append(heart,body,action('edit','Изменить — '+x.name,()=>edit(x)),del);$('#list').append(row)
+}
+send.disabled=!items.length||sent
+send.innerHTML=icon('mail')+(sent?'Вишлист уже отправлен':'Отправить вишлист')
+}
+form.oninput=()=>{$('#error').textContent='';statusBox.replaceChildren()}
+form.onsubmit=e=>{
+e.preventDefault()
+let name=nameField.value.trim(),link=urlField.value.trim(),info=note.value.trim()
+if(!name){$('#error').textContent='Напиши, что хочешь добавить.';nameField.focus();return}
+if(link){
+try{
+if(!/^[a-z]+:/i.test(link))link='https://'+link
+let u=new URL(link)
+if(!['https:','http:'].includes(u.protocol)||!u.hostname.includes('.')||u.username||u.password)throw Error()
+link=u.href
+}catch{details(true);$('#error').textContent='Проверь ссылку или оставь поле пустым.';urlField.focus();return}
+}
+let x={name,link,note:info,fav:editing?.fav||false}
+if(editing)items[items.indexOf(editing)]=x
+else items.push(x)
+resetForm();changed()
+}
+$('#again').onclick=()=>{$('#done').hidden=true;$('#editor').hidden=false;draw();nameField.focus()}
+send.onclick=async()=>{
+if(editing||[nameField,urlField,note].some(e=>e.value.trim())){
+$('#error').textContent=editing?'Сохрани правки перед отправкой.':'Сначала добавь желание в список или очисти поле.'
+$('#cancel').hidden=false;form.scrollIntoView({block:'center'});return
+}
+let msg='Мои новогодние желания 🎄\n\n'+items.map((x,i)=>[(i+1)+'. '+x.name+(x.fav?' ❤️ Очень хочу':''),x.note,x.link].filter(Boolean).join('\n')).join('\n\n')
+if(msg.length>16000){statusBox.textContent='Список слишком длинный. Сократи ссылки или отправь часть желаний отдельно.';return}
+let controls=[...document.querySelectorAll('#editor button,input,textarea')]
+controls.forEach(b=>b.disabled=true);statusBox.textContent='Отправляю…'
+try{
+let response=await fetch('https://zagadai-podarok-m8k25.chmylae-3620.chatgpt.site/letters',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain'},body:JSON.stringify({ref,msg}),signal:AbortSignal.timeout(16000)})
+if(!response.ok||!(await response.json()).saved)throw Error()
+sent=true;save();$('#editor').hidden=true;$('#done').hidden=false;statusBox.textContent='';$('#done h1').focus();window.scrollTo(0,0)
+ }catch{
+statusBox.textContent='Не удалось подтвердить доставку. Попробуй ещё раз или скопируй список и пришли мне в чат.'
+$('#copy').hidden=false
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(msg);statusBox.textContent='Скопировано. Теперь вставь список в наш чат.'}catch{let area=el('textarea');area.value=msg;area.readOnly=true;statusBox.replaceChildren(area);area.select()}}
+}
+finally{controls.forEach(b=>b.disabled=false);send.disabled=sent}
+}
+details(false);draw()
+</script></html>
