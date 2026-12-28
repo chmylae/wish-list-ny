@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#c8eadd">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://zagadai-podarok-m8k25.chmylae-3620.chatgpt.site; base-uri 'none'; form-action 'none'">
+<title>Её желания ♡</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#153f36;font:1rem/1.5 "Segoe UI",system-ui,sans-serif;background:#ecf8ed}
+body:before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 100% 95%,#ffcdbc,transparent 60%),linear-gradient(153deg,#a8ddd5,#edfaec 40%,#fff3d5 87%);z-index:-1}
+main{width:min(94%,588px);margin:0 auto;padding:clamp(14px,5vh,54px) 0 36px}
+#letter{width:116px;height:auto;position:relative;display:block;margin:auto auto -20px;z-index:1;filter:drop-shadow(0 5px 5px #9c535523)}
+article{background:#fffefa;box-shadow:0 16px 55px #16394b1a;border-radius:28px;padding:32px 28px 22px;position:relative}
+article:before{content:'';position:absolute;inset:7px;border:1px dashed #ebcabd;border-radius:22px;pointer-events:none}
+h1{font:700 clamp(2.15rem,6vw,2.6rem)/1.1 Georgia,serif;margin:3px 0 12px;text-align:center;letter-spacing:-.04em}
+p{margin:6px 0;text-wrap:balance}#status{text-align:center;color:#52675f}
+#status.error{color:#a7334b}
+button,a{font:inherit;font-weight:600;cursor:pointer;color:#195b49}
+button{min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid #cfe6da;background:#f0f9f3;border-radius:14px;padding:9px 13px;font-size:.94rem}
+button:hover,a:hover{filter:brightness(.92)}button:disabled{opacity:.55}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #fc91a7;outline-offset:3px}
+[hidden]{display:none!important}
+.entry{margin:17px 0;text-align:left}
+time{color:#63756f;font-size:.9rem;display:block;margin:12px 0}
+#latest time{text-align:center}
+.card{border:1px solid #dbe9df;background:#f6fbf7;padding:15px 16px;margin:10px 0;border-radius:18px;overflow-wrap:anywhere}
+.favorite{background:#fff2f0;border-color:#f7d6d3}
+.card h2{font-size:1.15rem;line-height:1.4;font-weight:670;margin:0}
+.card .mark{color:#b22e50;font-size:.9rem;font-weight:640;display:block;margin-bottom:4px}
+.lines{white-space:pre-wrap;overflow-wrap:anywhere;margin:5px 0 0;color:#344d45}
+.lines a{text-decoration:underline;text-underline-offset:3px;display:inline-block}
+.tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px 0 12px}
+details{border-top:1px solid #e7ddd6;margin:0}
+summary{padding:13px 2px;cursor:pointer;font-weight:600}
+details .entry{border-top:1px dashed #e8ddd4;padding-top:2px}
+footer{font-size:.89rem;text-align:center;color:#485f55;margin-top:16px}
+footer a{display:inline-block;padding:8px}
+#gate{text-align:center;padding:15px 5px;color:#49615b}
+#gate strong{display:block;color:#173d33;font-size:1.08rem}
+@media(max-width:520px){article{padding:30px 17px 18px}#letter{width:94px}button{font-size:.89rem;padding:8px 10px}main{padding-top:14px}.card{padding:13px}}
+</style>
+<main>
+<svg id="letter" viewBox="0 0 154 121" aria-hidden="true">
+<g transform="rotate(-6 76 60)">
+<rect width="126" height="81" x="14" y="27" rx="10" fill="#fa859a"/>
+<path d="M15 98L70 55Q76 50 82 55L139 98Q139 108 128 108H24Q14 108 15 98" fill="#ed6b83"/>
+<path d="M14 34Q14 27 24 27H130Q140 27 140 34L83 78Q76 84 69 78Z" fill="#ffb4b7"/>
+<path d="M16 34L69 77Q76 83 83 77L139 34" fill="none" stroke="#ffded6" stroke-width="3"/>
+<circle cx="76" cy="72" r="19" fill="#fff4dc"/>
+<path fill="#d94361" d="M76 84Q54 67 68 63Q74 62 76 67Q84 57 88 68Q90 74 76 84"/>
+</g>
+<path d="M118 14Q101 5 108 2Q112 0 114 4Q117-3 122 3Q125 7 118 14M23 26Q11 3 5 12Q1 22 23 26" fill="#ed7891"/></svg>
+<article>
+<h1>Её желания</h1>
+<div id="status" role="status">Открываю письма…</div>
+<div id="gate" hidden><strong>Нужна личная ссылка</strong><p>Открой полную ссылку из своего сообщения, включая часть после знака #.</p></div>
+<div id="latest"></div>
+<div id="tools" class="tools" hidden>
+<button id="refresh">Обновить</button><button id="sound" aria-pressed="false">Включить звук</button>
+</div>
+<details id="history" hidden><summary></summary><div></div></details>
+<details id="checks" hidden><summary></summary><div></div></details>
+<footer>Личная ссылка. Не пересылай её другим.<br><a href="../" rel="noreferrer">Открыть вишлист</a></footer>
+</article>
+</main>
+<script>
+const $=s=>document.querySelector(s)
+const key=location.hash.slice(1)
+const endpoint='https://zagadai-podarok-m8k25.chmylae-3620.chatgpt.site/read-wishlist'
+const statusLine=$('#status'),bell=$('#sound'),refresh=$('#refresh')
+const testLines=new Set([
+ '• Техническая проверка доставки — тест от Codex',
+ 'Моя идея — Проверка обновлённой анкеты от Codex. Это тест, а не желание.',
+ '1. Проверка доставки с GitHub Pages · Тест Codex'
+])
+const el=(type,txt,klass='')=>{const e=document.createElement(type);e.textContent=txt;e.className=klass;return e}
+function addLines(card,content){
+ if(!content.trim())return
+ const lines=el('div','','lines')
+ for(const [i,line] of content.trim().split('\n').entries()){
+  if(i)lines.append('\n')
+  let part=document.createTextNode(line)
+  if(/^https?:\/\/\S+$/i.test(line)){
+   try{
+    let url=new URL(line)
+    if(!url.username&&!url.password){
+     part=el('a',url.hostname+' · Открыть ссылку')
+     part.href=url.href;part.rel='noreferrer noopener';part.target='_blank'
+    }
+   }catch{}
+  }
+  lines.append(part)
+ }
+ card.append(lines)
+}
+function letter(row){
+ const item=el('section','','entry'),d=new Date(row.sent)
+ item.append(el('time',d.toLocaleString('ru-RU',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})))
+ const text=row.body.replaceAll('\r','').trim()
+ const modern=text.startsWith('Мой вишлист 💌\n\n')
+ const lines=text.split('\n').slice(1).join('\n').trim()
+ for(const block of (modern?lines.split(/\n\n(?=\d+\. )/):[lines||text])){
+  const m=modern&&block.match(/^\d+\. (.+?)( ❤️ Очень хочу)?(?:\n([\s\S]*))?$/)
+  const card=el('div','','card')
+  if(m){
+   if(m[2]){card.classList.add('favorite');card.append(el('span','♥ Очень хочу','mark'))}
+   card.append(el('h2',m[1]))
+   addLines(card,m[3]||'')
+  }else addLines(card,block)
+  item.append(card)
+ }
+ return item
+}
+function group(selector,title,data){
+ const panel=$(selector)
+ panel.hidden=!data.length
+ panel.querySelector('summary').textContent=title+' · '+data.length
+ panel.querySelector('div').replaceChildren(...data.map(letter))
+}
+function status(t,bad=false){statusLine.className=bad?'error':'';statusLine.textContent=t}
+function lock(){
+ $('#latest').replaceChildren()
+ group('#history','Ранее',[]);group('#checks','Проверки',[])
+ $('#gate').hidden=false;$('#tools').hidden=true
+ status('');denied=true
+}
+let timer,last,latestId,enabled=false,ctx,busy=false,denied=false
+function ding(){
+ if(!enabled)return
+ const tone=ctx.createOscillator(),gain=ctx.createGain()
+ tone.frequency.value=830;gain.gain.setValueAtTime(.1,ctx.currentTime)
+ gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.75)
+ tone.connect(gain).connect(ctx.destination);tone.start();tone.stop(ctx.currentTime+.8)
+}
+if(!window.AudioContext)bell.hidden=true
+bell.onclick=async()=>{
+ try{
+  ctx??=new AudioContext();await ctx.resume();enabled=!enabled
+  bell.textContent=enabled?'Выключить звук':'Включить звук'
+  bell.setAttribute('aria-pressed',String(enabled));ding()
+ }catch{bell.hidden=true}
+}
+async function check(){
+ if(denied||busy)return
+ if(!/^[a-f0-9]{48}$/.test(key)){lock();return}
+ busy=true;clearTimeout(timer);refresh.disabled=true
+ try{
+  const response=await fetch(endpoint,{method:'POST',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',cache:'no-store',headers:{'Content-Type':'text/plain'},body:key,signal:AbortSignal.timeout(15000)})
+  if(response.status===403){lock();return}
+  if(!response.ok)throw Error()
+  const rows=await response.json()
+  if(!Array.isArray(rows))throw Error()
+  const regular=[],test=[]
+  for(const row of rows){
+   const isTest=row.body.split('\n').some(t=>testLines.has(t.trim()))
+   ;(isTest?test:regular).push(row)
+  }
+  const top=rows[0]?.id||0,newest=regular[0]?.id||0
+  if(last!==top){
+   $('#latest').replaceChildren(...regular.slice(0,1).map(letter))
+   group('#history','Предыдущие письма',regular.slice(1))
+   group('#checks','Тестовые письма',test)
+   if(last!==undefined&&newest>latestId){document.title='💌 Новое письмо';ding()}
+   last=top;latestId=newest
+  }
+  status(newest?'Последний отправленный список':'Пока нет отправленных желаний. Новое письмо появится здесь автоматически.')
+ }catch{status('Не удалось обновить письма. Повторю через 5 секунд.',true)}
+ finally{
+  busy=false;refresh.disabled=false
+  if(!denied){$('#tools').hidden=false;timer=setTimeout(check,5000)}
+ }
+}
+refresh.onclick=check
+window.addEventListener('hashchange',()=>location.reload())
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){document.title='Её желания ♡';check()}})
+check()
+</script>
+</html>
