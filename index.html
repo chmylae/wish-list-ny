@@ -1,58 +1,163 @@
-<!DOCTYPE html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Мой новогодний вишлист</title>
+<!DOCTYPE html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#bde5d9"><title>Мой вишлист ♡ Для тебя, жаным</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#133b39;color:#153e35;font:16px/1.45 "Segoe UI",Arial,sans-serif}
-#night{position:fixed;inset:0;pointer-events:none;background:linear-gradient(#092f37,#235b5c 47%,#8dbab3 77%,#fbd7cf)}
-#night svg{width:100%;height:100%}
-main{position:relative;width:min(560px,94%);min-height:100svh;display:flex;flex-direction:column;justify-content:center;margin:auto;padding:20px 0 32px}
-#bird{width:148px;margin:0 auto -16px;position:relative}
-article{background:#fffdf9;border-radius:30px;padding:29px 34px 24px;box-shadow:0 20px 55px #001d2744;text-align:center}
-h1{font:700 clamp(2rem,6vw,2.7rem)/1.14 Georgia,serif;letter-spacing:-.04em;margin:0}
-p{margin:9px auto 20px;color:#50675e;text-wrap:balance}
+:root{--ink:#183f38;--green:#1b6955;--red:#b23e5b;--sub:#526b61}
+body{margin:0;background:#ffe1cd;color:var(--ink);font:16px/1.42 "Segoe UI",system-ui,sans-serif}
+#garden{pointer-events:none;position:fixed;inset:0;overflow:hidden;background:linear-gradient(#9ddbd6,#d6efe0 32%,#fff3d7 57%,#ffd7bd 75%,#fff2d7)}
+.horizon{width:100%;height:100%}
+.float{animation:hovering 5s ease-in-out infinite}.late{animation-delay:-2.4s}
+@keyframes hovering{0%,100%{transform:translateY(2px)}50%{transform:translateY(-7px)}}
+main{position:relative;width:min(564px,94%);min-height:100svh;display:flex;flex-direction:column;justify-content:center;margin:auto;padding:12px 0 36px}
+article{background:#fffefa;border:1px solid #fff;border-radius:30px;padding:30px 33px 24px;box-shadow:0 16px 50px #26494028,0 4px 0 #ead6bd;text-align:center;position:relative}
+article:before{content:"";position:absolute;inset:7px;border:1.3px dashed #efcbbf;pointer-events:none;border-radius:23px}
+h1{font:700 clamp(2.05rem,6vw,2.65rem)/1.1 Georgia,serif;letter-spacing:-.043em;margin:0}
+p{margin:9px auto 18px;color:var(--sub);text-wrap:balance}
 button,input,textarea{font:inherit;color:inherit;min-width:0}
-button{display:inline-flex;justify-content:center;align-items:center;gap:7px;border:none;background:transparent;font-weight:600;cursor:pointer;border-radius:13px;padding:10px}
-button:focus-visible,input:focus,textarea:focus{outline:3px solid #eb97ab;outline-offset:2px}
-button:disabled{cursor:default;opacity:.55}
-button:not(:disabled):hover{filter:brightness(.94);background-color:#e0f3e9}
+button{display:inline-flex;justify-content:center;align-items:center;gap:7px;border:none;background:transparent;font-weight:600;cursor:pointer;border-radius:13px;padding:10px;touch-action:manipulation}
+button:focus-visible,input:focus,textarea:focus{outline:3px solid #ed91a7;outline-offset:2px}
+button:disabled{cursor:default;opacity:.57}
+button:not(:disabled):hover{filter:brightness(.96);background-color:#e6f5ee}
+button:not(:disabled):active{transform:scale(.98)}
 svg{display:block;flex:none}
-form{background:#f7f1ec;border-radius:19px;padding:14px;text-align:left}
-input,textarea{display:block;width:100%;background:#fff;border-radius:12px;border:1px solid #d7dcd6;padding:12px;resize:vertical}
-input::placeholder,textarea::placeholder{color:#737570}
-label{display:block;font-weight:600;margin-bottom:6px}
-#extra label{font-size:.91rem;margin-top:10px}
+#cuddle,#cuddle:hover{padding:0;width:min(254px,62vw);position:relative;z-index:3;margin:0 auto -17px;background:none;filter:none;border-radius:40%}
+#cuddle svg{width:100%;overflow:visible}
+.squeeze{transform-origin:0 64px;transition:transform .45s cubic-bezier(.19,.86,.4,1.45);transform:rotate(3deg)}
+.cuddling .squeeze{transform:rotate(11deg)}
+.dreaming,.cuddling .awake{opacity:0}.cuddling .dreaming{opacity:1}
+.cuddling .throb{animation:pulse .68s ease-in-out 3}
+@keyframes pulse{50%{transform:scale(1.21)}}
+
+#introNote{position:relative;margin:9px auto 18px;display:grid;min-height:3rem;align-items:center}
+#introNote p,#whisper{grid-area:1/1;margin:0}
+#introNote:has(#whisper:not([hidden])) p{visibility:hidden}
+#whisper{font:italic bold 1.09rem/1.31 Georgia,serif;color:#b2395b;text-wrap:balance;padding:5px 9px;background:#fff3f3;border-radius:14px}
+#whisper:not([hidden]){animation:noteIn .32s ease-out}
+@keyframes noteIn{from{opacity:0;transform:translateY(5px)}}
+.puff{position:fixed;z-index:60;pointer-events:none;will-change:transform,opacity}
+form{background:#fff0ee;border:1px solid #f6d8d2;border-radius:20px;padding:14px;text-align:left}
+input,textarea{display:block;width:100%;background:#fff;border-radius:12px;border:1px solid #e9d8ce;padding:12px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#75716d}
+label{display:block;font-weight:650;margin-bottom:6px}
+#extra label{font-size:.94rem;margin-top:10px}
 #extra small{font-weight:400;color:#53675e;font-size:.875rem}
-.actions{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:10px}
-#more{font-size:.92rem;padding:9px 3px;color:#3b5a51}
-#add,#add:hover{background:#1a624f;color:white;padding:11px 18px}
+.actions{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:11px}
+#more{font-size:.94rem;padding:10px 3px;color:#5b5653}
+#add,#add:hover{background:#bf425d;color:white;padding:11px 18px;box-shadow:0 3px 0 #a6344d}
 #cancel{display:block;margin:6px auto 0}
 [hidden]{display:none!important}
-#ideas{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:13px 0}
-#ideas button{border:1px solid #cfdfd6;background:white;border-radius:22px;padding:8px 12px;font-size:.9rem;font-weight:500}
+#ideas{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+#ideas button{border:1px solid #d4e8da;background:#f0f9f2;color:#275846;border-radius:22px;padding:8px 12px;font-size:.9rem;font-weight:500}
 #ideas button:before{content:'+';color:#30705a;font-weight:bold}
 #ideas button:hover{background:#edf9f1}
-header{display:flex;justify-content:space-between;align-items:center;margin:23px 0 11px}
-h2{margin:0;font-size:1.18rem;letter-spacing:-.02em}
-#count{font-size:.9rem;color:#356150;background:#e4f2e9;padding:3px 10px;border-radius:18px}
-#empty{padding:14px 8px;border:1.5px dashed #e6c1bc;color:#775850;border-radius:17px;display:flex;align-items:center;gap:13px;justify-content:center;background:#fff6f3;font-size:.94rem}
-.row{display:flex;gap:5px;align-items:center;text-align:left;background:#fff;border:1px solid #e4e7df;border-radius:16px;padding:9px 7px;margin-bottom:8px}
-.item{flex:1;min-width:0;overflow-wrap:anywhere;white-space:pre-wrap}
-.item small,.item a{display:block;font-size:.9rem;color:#53675e;margin-top:2px}
-a{color:#19644c}
+header{display:flex;justify-content:space-between;align-items:center;margin:19px 0 10px}
+h2{margin:0;font-size:1.14rem;letter-spacing:-.02em}
+#count{font-size:.9rem;color:#9c3a53;background:#ffe6e5;padding:3px 10px;border-radius:18px}
+#empty{padding:10px 8px;color:#67564e;border-radius:17px;display:flex;align-items:center;gap:13px;justify-content:center;background:#fff6ef;font-size:.94rem}
+.row{display:flex;gap:5px;align-items:flex-start;text-align:left;background:white;border:1px solid #e6e6dc;border-radius:16px;padding:9px 7px;margin-bottom:8px}
+.row.best{background:#fff8f7;border-color:#ffd3d7}
+.item{flex:1;min-width:0;overflow-wrap:anywhere;white-space:pre-wrap;padding-top:9px}
+.item small,.item a{display:block;font-size:.93rem;color:#53675e;margin-top:3px}
+.item a{color:#13624b}
 .row button{padding:9px;min-height:42px}
 .row button:first-child{color:#bb5369}
+.item button{font-size:.875rem;min-height:35px;display:flex;padding:7px 5px 4px 0;color:#24604e;font-weight:500}
+.item button svg{width:17px;height:17px}
 [aria-pressed=true] svg{fill:#ec647e;color:#ec647e}
-#status{color:#953f4d;font-size:.96rem;overflow-wrap:anywhere}
-#status:not(:empty){margin-top:10px}
-#send,#send:hover{margin:17px auto 9px;width:100%;background:#155746;color:white;padding:15px;font-size:1.04rem;border-radius:15px}
-#privacy,#hint{font-size:.9rem;color:#556e64;margin:0}
-#hint{margin-top:10px}#done{padding:18px 0}#done button,#undo{color:#17634e;text-decoration:underline}
-@media(max-width:520px){main{padding:10px 0 22px}#bird{width:125px;margin-bottom:-13px}article{padding:26px 14px 19px;border-radius:24px}form{padding:11px}#more{font-size:.875rem}#add{padding:11px 13px}#ideas button{padding:8px 11px}p{margin-bottom:15px}header{margin-top:18px}#empty{padding:10px}#ideas{gap:6px}}
-@media(max-width:370px){.actions{flex-wrap:wrap}#add{flex:1}#more{font-size:.86rem}.row{padding:6px 1px;gap:0}}
+#status,#error{color:#99374a;font-size:.96rem;overflow-wrap:anywhere}
+#status:not(:empty),#error:not(:empty){margin-top:10px}
+#send,#send:hover{margin:17px auto 10px;width:100%;background:#155746;color:white;padding:15px;font-size:1.04rem;border-radius:15px}
+#privacy,#hint{font-size:.89rem;color:#526c62;margin:0}
+#hint{margin-top:10px}
+#archive{margin:15px 0 0;border-top:1px dotted #ead1cb}
+summary{padding:12px 4px;text-align:left;cursor:pointer;font-weight:600;color:#27634e}
+#done{padding:18px 0}#done button,#undo,#kiss{color:#a53b51}
+#done button,#undo{text-decoration:underline}
+#kiss{font-size:.94rem;gap:6px;font-weight:600;padding:8px 14px;margin-top:6px;background:#ffeceb;border-radius:25px}
+#kiss svg{width:17px;height:17px;fill:#c83b5f}
+#done p{max-width:385px}
+#done h1{font-size:clamp(1.8rem,6vw,2.25rem);margin:0}
+#storage{color:#96314b;font-size:.9rem}
+@media(max-width:550px){main{padding:10px 0 20px}article{padding:25px 17px 20px;border-radius:24px}article:before{inset:5px;border-radius:20px}#cuddle{margin-bottom:-15px;width:min(215px,62vw)}form{padding:10px}#more{font-size:.875rem}#add{padding:11px 13px}#ideas button{padding:8px 10px}p{margin-bottom:15px}header{margin-top:18px}#empty{padding:9px;font-size:.9rem}#ideas{gap:6px}.row{padding:6px 2px;gap:1px}.row button{padding:9px 7px}.item button{padding:7px 0}#privacy{font-size:.875rem}}
+@media(max-width:370px){.actions{flex-wrap:wrap}#add{flex:1}#more{font-size:.86rem}#empty{gap:7px}article{padding-left:13px;padding-right:13px}}
+
+@media(max-width:580px){
+#ideas{gap:6px;margin:12px auto}#ideas button{padding:8px 9px;font-size:.875rem;gap:4px}
+#introNote{margin-bottom:12px}
+#introNote p{font-size:1rem}
+#cuddle{width:min(202px,57vw)}
+#whisper{font-size:1.03rem}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
-<div id="night" aria-hidden="true"><svg viewBox="0 0 1440 900" preserveAspectRatio="none" id="sky">
-<defs><radialGradient id="glow"><stop stop-color="#ffddaa" stop-opacity=".55"/><stop offset="1" stop-color="#ffddaa" stop-opacity="0"/></radialGradient>
-<g id="pine"><path fill="currentColor" d="M0 0L-40 103 -22 98 -65 174 -39 169 -95 266Q0 244 95 266L43 169 65 174 22 98 40 103Z"/><path fill="#e8f7f4" d="M0 0L-40 103Q-34 111 -16 95Q0 103 9 77L40 103ZM-29 110L-65 174Q-54 184 -25 157Q-6 169 4 140L24 159 9 113Q-7 138 -29 110M-50 182L-95 266Q-83 275 -50 247Q-35 258 -10 223L9 240 -4 191Q-26 213 -50 182"/></g>
-</defs></svg></div>
+<div id="garden" aria-hidden="true">
+<svg width="0" height="0" style="position:absolute">
+<defs>
+<linearGradient id="rose" x2=".25" y2="1"><stop stop-color="#ff909f"/><stop offset="1" stop-color="#e44362"/></linearGradient>
+<linearGradient id="belly" x2="0" y2="1"><stop stop-color="#fffdf6"/><stop offset="1" stop-color="#ffebd3"/></linearGradient>
+<linearGradient id="waves" x2="0" y2="1"><stop stop-color="#8bc7a0"/><stop offset="1" stop-color="#4f9c85"/></linearGradient>
+<g id="heartshape"><path d="M0 14C-4 11-19 2-15-8C-13-15-4-16 0-9C4-16 13-15 15-8C19 2 4 11 0 14Z" fill="url(#rose)"/><path d="M-11-6Q-10-10-7-10" stroke="#ffd6d2" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+<g id="daisy">
+<g fill="currentColor">
+<ellipse cy="-10" rx="6" ry="9"/><ellipse cy="-10" rx="6" ry="9" transform="rotate(60)"/><ellipse cy="-10" rx="6" ry="9" transform="rotate(120)"/><ellipse cy="-10" rx="6" ry="9" transform="rotate(180)"/><ellipse cy="-10" rx="6" ry="9" transform="rotate(240)"/><ellipse cy="-10" rx="6" ry="9" transform="rotate(300)"/>
+</g><circle r="6.8" fill="#ffb441"/><circle cx="-1" cy="-2" r="4.5" fill="#ffcd59"/></g>
+<g id="cloud">
+<path d="M-142 2Q-132-40-81-37Q-52-106 4-70Q46-55 40-32Q85-60 113-17Q150-26 164 1Q17 20-142 2Z" fill="#fff9e8"/>
+<path d="M-129 5Q-89-25-69-10Q-24-58 23-16Q49-38 85-5Q105-16 129 4Q27 23-129 5" fill="#ffeedf"/></g>
+<g id="smallwing"><path d="M0 0Q-36-82-74-46Q-81-25-34-20L0 0Q31-39 65-52Q92-7 32-13Z" fill="#fffaf0"/></g>
+<g id="sprig">
+<path d="M0 0Q-28-53-1-107" fill="none" stroke="#41886b" stroke-width="4" stroke-linecap="round"/><use href="#daisy" transform="translate(-1 -107) scale(.47)" color="#ffebc6"/>
+<path d="M-7-15Q17-67 38-51Q56-32-7-15M-12-39Q-60-56-52-76Q-30-96-12-39M-12-61Q17-102 25-83Q29-68-12-61" fill="currentColor"/>
+</g>
+<g id="tulip">
+<path d="M0 0Q-10-55-2-94" fill="none" stroke="#3a8867" stroke-width="5"/>
+<path fill="#438969" d="M0 0Q-44-22-39-58Q-8-49 0 0Q4-46 33-65Q39-21 0 0"/>
+<g transform="translate(-1 -86) rotate(10)">
+<path d="M0 5Q-34 4-26-41L-11-29L0-45L12-29L25-41Q30 0 0 5" fill="currentColor"/>
+<path d="M-25-38Q-16-15 13-6Q-20 0-25-38" fill="#fff2da" opacity=".38"/></g></g>
+<g id="cloudheart">
+<path d="M-13 27L-8 50M13 27L8 50" fill="none" stroke="#bd7456" stroke-width="2"/>
+<path fill="#c0805a" d="M-13 46H13L10 60Q0 64-10 60Z"/><path fill="#fbce93" d="M-14 44H14V50H-14Z"/>
+<path d="M0 37C-18 33-64-7-41-34Q-21-54 0-28Q21-54 41-34C64-7 18 33 0 37Z" fill="#f18185"/>
+<path d="M0 37Q-48-2-26-41Q-13-44 0-28Q12-44 26-41Q47-2 0 37Z" fill="#ffded1"/>
+<path d="M0 37Q-20-3 0-28Q20-3 0 37Z" fill="#f89092"/>
+</g>
+</defs></svg>
+<svg class="horizon" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+<circle cx="1124" cy="196" r="124" fill="#fff6c5" opacity=".25"/><circle cx="1124" cy="196" r="90" fill="#fff5cc" opacity=".86"/>
+<g opacity=".83"><use href="#cloud" transform="translate(32 226) scale(1.65)"/><use href="#cloud" transform="translate(330 185) scale(.58)"/><use href="#cloud" transform="translate(1043 269) scale(.78)"/><use href="#cloud" transform="translate(1390 318) scale(1.65)"/></g>
+<use href="#cloud" transform="translate(240 546) scale(1.3)"/><use href="#cloud" transform="translate(1345 556) scale(1.35)"/>
+<g transform="translate(263 332) rotate(-9)"><g class="float"><use href="#cloudheart"/></g></g>
+<g transform="translate(1220 419) rotate(11) scale(.62)"><g class="float late"><use href="#cloudheart"/></g></g>
+<g opacity=".86" transform="translate(334 361) scale(.19)"><use href="#smallwing"/><use href="#smallwing" transform="translate(190 -133) scale(.65)"/></g>
+<path fill="#b9dcb1" d="M0 572Q248 573 560 747Q985 539 1440 600V900H0Z"/>
+<path fill="#9aceaa" d="M0 754Q440 510 843 720T1440 610V900H0Z"/>
+<path fill="url(#waves)" d="M0 632Q285 820 646 807T1440 660V900H0Z"/>
+<g id="flowers"></g>
+</svg>
+</div>
+<script>
+;(()=>{
+let n=23
+const rnd=()=> (n=48271*n%2147483647)/2147483647
+let art=''
+const put=(tag,x,y,scale,angle,color)=>{art+='<use href="#'+tag+'" transform="translate('+x+' '+y+') rotate('+angle+') scale('+scale+')" color="'+color+'"/>'}
+for(let i=0;i<150;i++){
+let x=rnd()*1440,y=696+rnd()*210
+put('daisy',x,y,.1+rnd()*.27,rnd()*90,['#fff8dc','#ffd7b5','#f9ada9'][i%3])}
+for(let i=0;i<80;i++){
+let x=rnd()*1440
+art+='<circle cx="'+x+'" cy="'+rnd()*810+'" r="'+(rnd()*2.6+.9)+'" fill="#fffcee" opacity=".66"/>'}
+for(let x=-10;x<1485;x+=18+rnd()*24){
+let scale=.7+Math.pow(Math.abs(x-720)/730,4)*1.6
+put('sprig',x,945,scale*(.6+rnd()*.95),rnd()*70-35,['#5bb38b','#419376','#83bf85','#388475'][Math.floor(rnd()*4)])}
+for(let x=8;x<1480;x+=23+rnd()*48){
+let scale=.58+Math.pow(Math.abs(x-720)/730,3)*1.1
+if(rnd()>.55)put('tulip',x,951,scale*(.77+rnd()*.58),rnd()*40-20,['#ff8198','#ffaaa9','#ffd6a5'][Math.floor(rnd()*3)])
+else put('daisy',x,910-rnd()*94*scale,scale*(.42+rnd()*.73),rnd()*60,['#fffbdd','#fffdf3','#ffc1bc'][Math.floor(rnd()*3)])}
+document.getElementById('flowers').innerHTML=art
+})()
+</script>
 <style>
 html.loving{overflow:hidden}
 .loving main{visibility:hidden}
@@ -62,7 +167,7 @@ html.loving{overflow:hidden}
 #love .stage{width:min(100vw,76svh,570px);position:relative;z-index:2}
 #love .scene{width:100%;height:auto;overflow:visible}
 #love .glitter{position:absolute;border-radius:50%;background:#fffcdf;animation:drift linear infinite}
-@keyframes drift{from{transform:translate(0,-7vh)}to{transform:translate(30px,110vh)}}
+@keyframes drift{from{transform:translate(0,110vh)}to{transform:translate(30px,-7vh)}}
 #love .walk{animation:walkIn 1.8s cubic-bezier(.2,.7,.38,1) both}
 #love .waddle{transform-origin:0 54px;animation:waddle .36s ease-in-out 4,lean .65s 1.48s ease-in-out forwards}
 @keyframes walkIn{from{transform:translateX(-250px)}to{transform:translateX(0)}}
@@ -101,15 +206,11 @@ html.loving{overflow:hidden}
 <path fill="#ff9e31" d="M-2-7Q7-14 17-7Q8 6-2-7"/>
 <path d="M-39 66q16-17 33 0m17 0q16-17 33 0" stroke="#ffb643" stroke-width="11" fill="none" stroke-linecap="round"/>
 <path d="M-43 12Q-80 61-36 44L-24 23M46 12Q75 56 36 44L24 23" fill="#193249"/>
-<path d="M-43 9Q-4 29 45 10" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round"/>
-<path d="M-27 14L-38 42" stroke="currentColor" stroke-width="14" stroke-linecap="round"/>
-<path d="M-48-39Q-33-91 20-80L46-45Q-7-54-48-39" fill="currentColor"/>
-<path d="M-48-39Q-9-57 46-45" stroke="#fff9ee" stroke-width="13" fill="none" stroke-linecap="round"/>
-<circle cx="19" cy="-80" r="12" fill="#fff9ee"/>
+<path d="M-8-64Q-20-85-2-71Q4-91 12-67" fill="#14283a"/><path d="M-3 27Q-34 6-25 37Q-20 45-2 34Q23 49 22 34Q27 8-3 27" fill="currentColor"/><circle cy="30" r="6" fill="#fff3da"/>
 </g></defs>
-<ellipse cx="210" cy="463" rx="193" ry="29" fill="#d4eee8"/><ellipse cx="210" cy="456" rx="189" ry="24" fill="#f5fffa"/>
-<ellipse cx="210" cy="461" rx="128" ry="10" fill="#c5dedb"/>
-<g id="pair"></g>
+<ellipse cx="210" cy="463" rx="193" ry="29" fill="#7dc5a3"/><ellipse cx="210" cy="456" rx="189" ry="24" fill="#b2deb3"/>
+<ellipse cx="210" cy="461" rx="128" ry="10" fill="#79b297"/>
+<g id="pair"></g><g color="#fff1bd"><use href="#daisy" transform="translate(67 457) scale(.7)"/><use href="#daisy" transform="translate(345 458) scale(.86)"/><use href="#daisy" transform="translate(318 467) scale(.48)" color="#ffa5ab"/></g>
 <g transform="translate(210 229)">
 <g id="hearts"></g>
 <g class="letter">
@@ -121,7 +222,7 @@ html.loving{overflow:hidden}
 <g class="message" text-anchor="middle" fill="#164d43">
 <g transform="translate(0 -125)"><use class="beat" href="#tinyheart" fill="#e74865"/></g>
 <text y="-86" font-family="Georgia,serif" font-style="italic" font-weight="bold" font-size="26">Жаным,</text>
-<text y="-57" font-family="Georgia,serif" font-style="italic" font-size="22">я люблю тебя!</text>
+<text y="-57" font-family="Georgia,serif" font-style="italic" font-size="19">я люблю тебя!</text>
 </g></g>
 <path d="M-94-34L0 22L94-34V58Q94 69 82 69H-82Q-94 69-94 58Z" fill="#ef637a"/>
 <path d="M-94 62L-8 4Q0-2 8 4L94 62Q94 69 82 69H-82Q-94 69-94 62" fill="#fa8996"/>
@@ -144,7 +245,7 @@ for(let i=0;i<64;i++){
 }
 const pair=document.getElementById('pair')
 for(let i=0;i<2;i++){
-pair.insertAdjacentHTML('beforeend','<g transform="translate('+(i?273:147)+' 390) scale('+(i?-1:1)+' 1)" color="'+(i?'#eb6685':'#22987d')+'"><g class="walk"><g class="waddle"><use href="#little"/><g transform="translate(5 -15)"><g class="eyes" fill="#182535"><ellipse cx="-15" rx="4" ry="6"/><ellipse cx="16" rx="4" ry="6"/></g><path class="smile" d="M-21 0q6-8 12 0M10 0q6-8 12 0" fill="none" stroke="#14283a" stroke-width="3" stroke-linecap="round"/></g></g></g></g>')
+pair.insertAdjacentHTML('beforeend','<g transform="translate('+(i?273:147)+' 390) scale('+(i?-1:1)+' 1)" color="'+(i?'#eb6685':'#22987d')+'"><g class="walk"><g class="waddle"><use href="#little"/>'+(i?'<use href="#daisy" color="#ffd1d6" transform="translate(-34 -56) scale(.92)"/>':'')+'<g transform="translate(5 -15)"><g class="eyes" fill="#182535"><ellipse cx="-15" rx="4" ry="6"/><ellipse cx="16" rx="4" ry="6"/></g><path class="smile" d="M-21 0q6-8 12 0M10 0q6-8 12 0" fill="none" stroke="#14283a" stroke-width="3" stroke-linecap="round"/></g></g></g></g>')
 }
 for(let i=0;i<24;i++){
 let x=(i%2?1:-1)*(105+Math.random()*140),y=-45-Math.random()*260
@@ -164,30 +265,47 @@ setTimeout(finish,6100)
 </script>
 
 
-<main>
-<svg id="bird" viewBox="0 0 200 152" aria-hidden="true">
-<g stroke-linejoin="round">
-<path fill="#171b3c" d="M34 142Q28 126 44 81C33 4 161 3 156 84Q173 129 163 142"/>
-<ellipse fill="#fff5e9" cx="100" cy="127" rx="47" ry="36"/>
-<path fill="#fff5e9" d="M100 59C58 18 22 99 99 102C179 101 142 19 100 59"/>
-<g fill="#252038"><circle cx="76" cy="72" r="5"/><circle cx="124" cy="72" r="5"/></g>
-<path stroke="white" stroke-width="3" stroke-linecap="round" d="M75 70h.3M123 70h.3"/>
-<path fill="#ffae35" d="M89 80Q100 71 111 80Q100 96 89 80"/>
-<g fill="#ffa7a2"><ellipse cx="66" cy="83" rx="9" ry="5"/><ellipse cx="134" cy="83" rx="9" ry="5"/></g>
-<path fill="#dd334d" d="M43 46Q49 -8 121 10Q158 17 158 49Q91 26 43 46"/>
-<path stroke="#fff6e8" stroke-width="17" fill="none" stroke-linecap="round" d="M45 45Q102 25 155 47"/><circle fill="#fff6e8" cx="135" cy="16" r="16"/>
-<path stroke="#ef4858" stroke-width="19" fill="none" stroke-linecap="round" d="M46 97Q100 116 154 97M139 107l23 34"/>
-<path stroke="#ffbf95" stroke-width="6" d="M60 92l-5 18M75 96l-4 18M149 118l-15 10"/>
-<path fill="#252744" d="M38 101Q-10 151 65 144Q81 141 67 124ZM162 101Q210 151 135 144Q119 141 133 124Z"/>
-<path fill="#ee425e" d="M100 151C33 113 82 89 100 114C120 89 166 115 100 151"/><path stroke="#ff9eaa" stroke-width="5" stroke-linecap="round" fill="none" d="M77 121q0-7 7-8"/>
-</g></svg>
+
+<main><button id="cuddle" type="button" title="Обнять" aria-label="Обнять пингвинов и открыть записку">
+<svg viewBox="0 0 350 177" aria-hidden="true">
+<defs>
+<linearGradient id="feather" x1="0" y1="0" x2=".45" y2="1"><stop stop-color="#3d435d"/><stop offset="1" stop-color="#1e293c"/></linearGradient>
+<g id="darling">
+<path d="M-61 74Q-69 59-59 25C-68-19-57-60-12-66C32-72 70-36 58 24Q72 61 59 74Z" fill="url(#feather)"/>
+<path d="M-49 74Q-48 52-36 38C-81-42-5-55 6-27C25-58 81-20 40 36Q54 48 54 74Z" fill="url(#belly)"/>
+<ellipse cx="-28" cy="16" rx="12" ry="7" fill="#ffb3af"/><ellipse cx="39" cy="16" rx="9" ry="6" fill="#ffb3af"/>
+<path stroke="#fc8e93" stroke-width="2.3" stroke-linecap="round" d="M-32 18l2-5m4 5 2-5M36 18l2-5m4 5 2-5"/>
+<g class="awake"><g fill="#322d39"><ellipse cx="-12" cy="2" rx="6.2" ry="7.8"/><ellipse cx="28" cy="2" rx="6.2" ry="7.8"/></g>
+<circle fill="#fff" cx="-14" cy="-.4" r="2.4"/><circle fill="#fff" cx="26" cy="-.4" r="2.4"/></g>
+<path d="M-20 3q8-12 16 0M20 3q8-12 16 0" stroke="#3c2d36" stroke-width="4.4" stroke-linecap="round" fill="none" class="dreaming"/>
+<path fill="#f49b38" d="M-2 12Q8 2 18 12Q9 26-2 12"/><path fill="#ffc746" d="M-2 12Q8 2 18 12Q8 15-2 12"/>
+<path d="M-52 42Q-88 74-57 78Q-19 82-27 61Q-29 51-52 42" fill="#293449"/>
+<path d="M-55 57Q-73 75-50 72" fill="none" stroke="#414d63" stroke-width="4" stroke-linecap="round"/>
+</g>
+</defs>
+<g transform="translate(112 103)"><g class="squeeze">
+<use href="#darling"/>
+<path d="M-18-60Q-27-86-5-65Q1-89 12-62" fill="#3e445a"/>
+<g transform="translate(-4 46) rotate(-10)"><path d="M0 0Q-30-20-23 12Q-22 17 0 6Q23 20 24 12Q30-21 0 0" fill="#4aa68b"/><rect x="-6" y="-4" width="12" height="14" rx="5" fill="#89d9b7"/></g></g></g>
+<g transform="translate(238 103) scale(-1 1)"><g class="squeeze">
+<use href="#darling"/>
+<g transform="translate(-35 -52) rotate(29)"><path d="M0 0Q-34-25-26 11Q-22 21 0 6Q27 22 26 6Q27-22 0 0Z" fill="#f8758c" stroke="#d6496b" stroke-width="2.5"/><path fill="none" stroke="#ffadb6" stroke-width="4" stroke-linecap="round" d="M-19-3l9 3M12 1l8-4"/><rect x="-7" y="-6" width="14" height="16" rx="6" fill="#e84b72"/></g></g></g>
+<g transform="translate(175 147)"><g class="throb"><use href="#heartshape" transform="scale(2.36)"/></g></g>
+<path d="M119 132Q159 137 154 155Q149 168 117 156Q107 145 119 132M231 132Q191 137 196 155Q201 168 233 156Q243 145 231 132" fill="#313a52"/>
+<g transform="translate(178 27)"><g class="float"><use href="#heartshape" transform="rotate(7) scale(.84)"/></g></g>
+<g transform="translate(29 75)"><g class="float late"><use href="#heartshape" transform="rotate(-25) scale(.53)"/></g></g>
+<g transform="translate(323 91)"><g class="float late"><use href="#heartshape" transform="rotate(28) scale(.62)"/></g></g>
+<g transform="translate(47 152)"><use href="#daisy" color="#fffdf0" transform="rotate(-20) scale(.83)"/></g><g transform="translate(303 148)"><use href="#daisy" color="#fffdf0" transform="rotate(20) scale(.89)"/></g>
+</svg>
+</button>
+
 <article>
 <div id="editor">
 <h1>Мой вишлист</h1>
-<p>Жаным, напиши, что хочешь на Новый год. А что окажется под ёлкой, узнаешь потом ❤️</p>
+<div id="introNote"><p>Жаным, о чём ты мечтаешь? Хочу радовать тебя и в праздники, и просто так.</p><div id="whisper" role="status" hidden></div></div>
 <form>
 <label for="name">Моё желание</label>
-<input id="name" required maxlength="140" placeholder="Например, тёплая ушанка" autocomplete="off">
+<input id="name" required maxlength="140" placeholder="Например, букет пионов" autocomplete="off">
 <div id="extra" hidden>
 <label for="link">Ссылка <small>по желанию</small></label>
 <input id="link" inputmode="url" placeholder="https://…" maxlength="1800" autocomplete="off">
@@ -202,123 +320,181 @@ setTimeout(finish,6100)
 <header><h2>Мои желания</h2><span id="count">0</span></header>
 <div id="empty">
 <svg width="46" height="46" viewBox="0 0 90 80" aria-hidden="true"><g transform="rotate(-8 45 38)"><rect x="16" y="28" width="58" height="44" rx="6" fill="#cf546b"/><rect x="12" y="24" width="66" height="16" rx="4" fill="#f7828b"/><path fill="none" stroke="#ffb850" stroke-width="6" d="M46 24Q24 27 27 13T46 24Q57 1 64 12T46 24"/><path fill="#ffe19c" d="M40 24h11v48H40z"/></g></svg>
-<span>Добавь первое желание или выбери идею выше</span></div>
+<span>Здесь будут твои мечты. Начнём с одной?</span></div>
 <div id="list"></div>
 <p id="hint" hidden>Нажми на сердечко рядом с тем, что хочется больше всего.</p>
+<details id="archive" hidden><summary>Сбылось</summary><div id="history"></div></details>
 <div id="status" role="status"></div>
 <button id="copy" hidden>Скопировать список</button><button id="send" disabled>Отправить вишлист</button>
-<p id="privacy">Список увижу только я, когда ты его отправишь.</p>
+<p id="privacy"></p><div id="storage" role="status"></div><button id="kiss"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21S-4 11 3 5Q8 1 12 7Q16 1 21 5Q28 11 12 21"/></svg>Обними меня</button>
 </div>
-<div id="done" hidden><h1 tabindex="-1">Вишлист доставлен ❤️</h1><p>Спасибо, жаным! Теперь мой ход.</p><button id="again">Дополнить список</button></div>
+<div id="done" hidden><h1 tabindex="-1">Вишлист доставлен ❤️</h1><p>Жаным, у меня тоже есть желание. Обнять тебя покрепче и ещё минутку не отпускать.</p><button id="again">Вернуться к желаниям</button></div>
 </article></main>
 <script>
 const $=s=>document.querySelector(s)
-let seed=824,rand=()=> (seed=seed*16807%2147483647)/2147483647
-if(innerWidth<650)$('#sky').setAttribute('viewBox','440 0 560 900');let scene=''
-for(let j=0;j<3;j++){
-scene+='<path fill="'+['#91b9b8','#bddfdc','#ecfaf8'][j]+'" d="M0 '+(525+j*130)+' Q360 '+(740+j*70)+' 800 '+(590+j*100)+'T1440 '+(545+j*130)+'V900H0Z"/>'
-for(let x=-20;x<1520;x+=35+rand()*85){
-let scale=(.25+rand()*.55)*(1+j*.45)
-scene+='<use href="#pine" color="'+['#65948c','#366c66','#124543'][j]+'" transform="translate('+x+' '+(650+135*j-scale*250+rand()*40)+') scale('+scale+')"/>'
-}}
-for(let j=0;j<370;j++)scene+='<circle cx="'+rand()*1440+'" cy="'+rand()*900+'" r="'+(.7+rand()**4*3.6)+'" fill="white" opacity="'+(.25+rand()*.75)+'"/>'
-$('#sky').insertAdjacentHTML('beforeend',scene)
-</script><script>
-const icons={heart:'M12 21S2 15 2 8.5C2 2 10 2 12 7C14 2 22 2 22 8.5C22 15 12 21 12 21Z',edit:'M4 16L17 3L21 7L8 20L3 21Z M14 6L18 10',remove:'M4 6H20M9 6V3H15V6M6 7L7 21H17L18 7M10 10V17M14 10V17',link:'M9 15L15 9M7 12L5 14A4 4 0 0 0 11 20L14 17M10 7L13 4A4 4 0 0 1 19 10L17 12',mail:'M2 5H22V19H2ZM2 5L12 13L22 5'}
+const icons={heart:'M12 21S2 15 2 8.5C2 2 10 2 12 7C14 2 22 2 22 8.5C22 15 12 21 12 21Z',edit:'M4 16L17 3L21 7L8 20L3 21Z M14 6L18 10',remove:'M4 6H20M9 6V3H15V6M6 7L7 21H17L18 7M10 10V17M14 10V17',link:'M9 15L15 9M7 12L5 14A4 4 0 0 0 11 20L14 17M10 7L13 4A4 4 0 0 1 19 10L17 12',mail:'M2 5H22V19H2ZM2 5L12 13L22 5',tick:'M4 12L10 18L21 6',restore:'M3 9L9 3M3 9L9 15M3 9H14Q22 9 21 17L20 20'}
 const icon=k=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[k]+'"/></svg>'
 const el=(tag,t='')=>{let e=document.createElement(tag);e.textContent=t;return e}
 const nameField=$('#name'),urlField=$('#link'),note=$('#note'),send=$('#send'),statusBox=$('#status'),form=$('form')
-let items=[],editing=null,ref=crypto.randomUUID(),sent=false
-const key='winter-list-v1'
-try{
-const saved=JSON.parse(sessionStorage.getItem(key))
-if(saved&&Array.isArray(saved.items)){items=saved.items;ref=saved.ref;sent=saved.sent}
-}catch{}
-function save(){try{sessionStorage.setItem(key,JSON.stringify({items,ref,sent}))}catch{}}
+const kindWords=['Сені қатты жақсы көрем, жаным!','Можно я добавлю в свой список ещё тысячу твоих объятий?','С тобой даже поход за хлебом — свидание.','Обнимаю. Отпущу, когда сама захочешь.','Знаешь, что я загадал? Ещё один день с тобой.','Твой смех — мой любимый звук.']
+const pairButton=$('#cuddle'),whisper=$('#whisper')
+let timer,word=0
+function shower(target,many=13){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||!target.animate)return
+ let r=target.getBoundingClientRect(), x=r.left+r.width/2,y=r.top+r.height/2
+ if(y<0||y>innerHeight){x=innerWidth/2;y=innerHeight*.63}
+ for(let i=0;i<many;i++){
+ let b=el('span'),s=Math.random()*14+12
+ b.className='puff';b.setAttribute('aria-hidden','true')
+ b.style.left=x-s/2+'px';b.style.top=y-s/2+'px'
+ b.innerHTML='<svg viewBox="-20 -20 40 40" width="'+s+'" height="'+s+'"><use href="'+(i%4?'#heartshape':'#daisy')+'" color="#ffd2d5"/></svg>'
+ document.body.append(b)
+ let dx=(Math.random()-.5)*Math.min(innerWidth*.72,many>18?490:245),dy=60+Math.random()*(many>18?190:90),rot=Math.random()*110-55
+ let animation=b.animate([{opacity:0,transform:'scale(.3)'},{opacity:1,offset:.14},{opacity:1,transform:'translate('+dx*.78+'px,-'+dy+'px) rotate('+rot+'deg)',offset:.67},{opacity:0,transform:'translate('+dx+'px,-'+dy*.65+'px) rotate('+rot*1.5+'deg) scale(.8)'}],{duration:950+Math.random()*680,delay:Math.random()*180,easing:'ease-out',fill:'both'})
+ animation.onfinish=()=>b.remove()
+ }}
+function hug(message){
+ clearTimeout(timer)
+ pairButton.classList.add('cuddling')
+ if(message){
+ whisper.hidden=false;whisper.textContent=message
+ }else whisper.hidden=true
+ timer=setTimeout(()=>{pairButton.classList.remove('cuddling');whisper.hidden=true},message?4100:1550)
+}
+pairButton.onclick=()=>{hug(kindWords[word++%kindWords.length]);shower(pairButton)}
+$('#kiss').onclick=()=>{pairButton.scrollIntoView({block:'center'});pairButton.click()}
+let items=[],editing=null,ref=crypto.randomUUID(),sent=false,wasSent=false,busy=false
+const key='chmylae.gifts.v2'
+function read(store,k){try{let data=JSON.parse(window[store].getItem(k));if(data&&Array.isArray(data.items))return data}catch{}}
+function safeURL(text){
+ try{let u=new URL(/^[a-z]+:/i.test(text)?text:'https://'+text)
+ return ['http:','https:'].includes(u.protocol)&&u.hostname.includes('.')&&!u.username&&!u.password?u.href:''}catch{return ''}
+}
+function restore(data){
+ items=data.items.filter(x=>x&&typeof x.name==='string'&&x.name.trim()).map(x=>({name:x.name,note:typeof x.note==='string'?x.note:'',link:x.link?safeURL(x.link):'',fav:!!x.fav,done:!!x.done}))
+ ref=/^[a-f0-9-]{36}$/.test(data.ref)?data.ref:crypto.randomUUID()
+ sent=!!data.sent;wasSent=!!(data.wasSent||sent)
+}
+function save(){
+ let data=JSON.stringify({items,ref,sent,wasSent})
+ try{localStorage.setItem(key,data);$('#storage').textContent='';try{sessionStorage.removeItem(key)}catch{}}
+ catch{try{sessionStorage.setItem(key,data);$('#storage').textContent='Список сохранён только в этой вкладке.'}
+ catch{$('#storage').textContent='Браузер не сохраняет изменения. Отправь список до закрытия страницы.'}}
+}
+const current=read('sessionStorage',key)||read('localStorage',key)
+if(current)restore(current)
+else{
+ let old=read('sessionStorage','winter-list-v1')
+ if(old){restore(old);if(!sent)ref=crypto.randomUUID();save()}
+}
+window.addEventListener('storage',event=>{
+ if(event.key!==key||!event.newValue||busy)return
+ let updated=read('localStorage',key)
+ if(!updated)return
+ if(editing){editing=null;$('#add').textContent='＋ Добавить';$('#error').textContent='Список изменился в другой вкладке. Если нужно, добавь эту запись отдельно.'}
+ restore(updated);statusBox.replaceChildren();draw()
+})
 function details(open){
-$('#extra').hidden=!open;$('#more').setAttribute('aria-expanded',open)
-$('#more').innerHTML=icon('link')+(open?'Скрыть детали':'Ссылка и детали')
+ $('#extra').hidden=!open;$('#more').setAttribute('aria-expanded',open)
+ $('#more').innerHTML=icon('link')+(open?'Скрыть детали':'Ссылка и детали')
 }
 function resetForm(){
-form.reset();editing=null;details(false);$('#add').textContent='＋ Добавить';$('#cancel').hidden=true;$('#error').textContent=''
+ form.reset();editing=null;details(false);$('#add').textContent='＋ Добавить';$('#cancel').hidden=true;$('#error').textContent=''
 }
 $('#cancel').onclick=()=>{resetForm();draw()}
 $('#more').onclick=()=>details($('#extra').hidden)
 function action(k,title,fn){
-let b=el('button');b.innerHTML=icon(k);b.title=title;b.setAttribute('aria-label',title);b.onclick=fn;return b
+ let b=el('button');b.innerHTML=icon(k);b.title=title;b.setAttribute('aria-label',title);b.onclick=fn;return b
 }
 function changed(){ref=crypto.randomUUID();sent=false;save();statusBox.replaceChildren();draw()}
+function pending(){return editing||[nameField,urlField,note].some(e=>e.value.trim())}
 function edit(x){
-if(editing!==null||[nameField,urlField,note].some(e=>e.value.trim())){statusBox.textContent='Сначала сохрани текущее желание или отмени правки.';$('#cancel').hidden=false;form.scrollIntoView({block:'center'});$('#error').textContent=statusBox.textContent;return}
-editing=x;nameField.value=x.name;urlField.value=x.link;note.value=x.note;details(true)
-$('#add').textContent='Сохранить';$('#cancel').hidden=false;statusBox.textContent='';draw()
-form.scrollIntoView({block:'center'});nameField.focus()
+ if(pending()){$('#error').textContent='Сохрани текущее желание или отмени правки.';$('#cancel').hidden=false;form.scrollIntoView({block:'center'});return}
+ editing=x;nameField.value=x.name;urlField.value=x.link;note.value=x.note;details(true)
+ $('#add').textContent='Сохранить';$('#cancel').hidden=false;statusBox.textContent='';draw()
+ form.scrollIntoView({block:'center'});nameField.focus()
 }
+const active=()=>items.filter(x=>!x.done)
 function draw(){
-$('#copy').hidden=true
-$('#count').textContent=items.length
-$('#empty').hidden=items.length>0;$('#hint').hidden=!items.length
-$('#list').replaceChildren();$('#ideas').replaceChildren()
-for(let idea of ['Свидание','Украшение','Поездка','Сертификат','Вечер кино']){
-if(items.some(x=>x.name.toLowerCase()===idea.toLowerCase()))continue
-let b=el('button',idea);b.onclick=()=>{items.push({name:idea,link:'',note:'',fav:false});changed()};$('#ideas').append(b)
-}
-$('#ideas').hidden=!!editing||items.length>2
-for(let x of items){
-let row=el('div');row.className='row'
-let heart=action('heart','Очень хочу — '+x.name,()=>{x.fav=!x.fav;changed()})
-heart.setAttribute('aria-pressed',x.fav)
-let body=el('div');body.className='item';body.append(el('strong',x.name))
-if(x.note)body.append(el('small',x.note))
-if(x.link&&/^https?:\/\//i.test(x.link)){
-let a=el('a',new URL(x.link).hostname);a.href=x.link;a.target='_blank';a.rel='noopener noreferrer';body.append(a)}
-let del=action('remove','Удалить — '+x.name,()=>{
-let index=items.indexOf(x);items.splice(index,1);if(x===editing)resetForm();changed()
-let undo=el('button','Вернуть');undo.id='undo';undo.onclick=()=>{items.splice(index,0,x);changed()};statusBox.append('Желание удалено. ',undo)
-})
-row.append(heart,body,action('edit','Изменить — '+x.name,()=>edit(x)),del);$('#list').append(row)
-}
-send.disabled=!items.length||sent
-send.innerHTML=icon('mail')+(sent?'Вишлист уже отправлен':'Отправить вишлист')
+ $('#copy').hidden=true
+ const count=active().length,finished=items.length-count
+ $('#count').textContent=count
+ $('#empty').hidden=!!count;$('#hint').hidden=!count
+ $('#list').replaceChildren();$('#ideas').replaceChildren();$('#history').replaceChildren()
+ $('#archive').hidden=!finished
+ $('summary').textContent='Сбылось · '+finished
+ for(let idea of ['Цветы','Украшение','Свидание','Поездка','Вечер кино','Сертификат']){
+ if(items.some(x=>!x.done&&x.name.toLowerCase()===idea.toLowerCase()))continue
+ let b=el('button',idea);b.onclick=()=>{shower(b);hug();items.push({name:idea,link:'',note:'',fav:false,done:false});changed()};$('#ideas').append(b)
+ }
+ $('#ideas').hidden=!!editing||count>2
+ for(let x of items){
+ let row=el('div');row.className='row'+(x.fav&&!x.done?' best':'')
+ let heart=action('heart','Очень хочу — '+x.name,()=>{x.fav=!x.fav;if(x.fav){shower(heart);hug()}changed()})
+ heart.setAttribute('aria-pressed',x.fav);heart.hidden=x.done
+ let body=el('div');body.className='item';body.append(el('strong',x.name))
+ if(x.note)body.append(el('small',x.note))
+ if(x.link){
+ let a=el('a',new URL(x.link).hostname);a.href=x.link;a.target='_blank';a.rel='noopener noreferrer';body.append(a)}
+ let doneButton=action(x.done?'restore':'tick',(x.done?'Вернуть в список — ':'Сбылось — ')+x.name,()=>{
+ x.done=!x.done
+ if(x.done){shower(doneButton,22);hug()}
+ if(editing===x)resetForm()
+ changed()
+ let undo=el('button','Отменить');undo.id='undo';undo.onclick=()=>{x.done=!x.done;changed()}
+ statusBox.append(x.done?'Одной мечтой больше в «Сбылось»! ':'Снова в списке. ',undo)
+ })
+ doneButton.append(x.done?'Вернуть в список':'Сбылось')
+ body.append(doneButton)
+ let del=action('remove','Удалить — '+x.name,()=>{
+ let index=items.indexOf(x);items.splice(index,1);if(x===editing)resetForm();changed()
+ let undo=el('button','Вернуть');undo.id='undo';undo.onclick=()=>{items.splice(index,0,x);changed()};statusBox.append('Желание удалено. ',undo)
+ })
+ row.append(heart,body)
+ if(!x.done)row.append(action('edit','Изменить — '+x.name,()=>edit(x)))
+ row.append(del);$(x.done?'#history':'#list').append(row)
+ }
+ send.disabled=busy||sent||(!count&&!wasSent)
+ send.innerHTML=icon('mail')+(sent?'Вишлист отправлен':wasSent?'Отправить обновление':'Отправить вишлист')
+ $('#privacy').textContent=sent?'Список сохранён в этом браузере. Возвращайся, когда захочешь.':'Список хранится в этом браузере. Я увижу его после отправки.'
 }
 form.oninput=()=>{$('#error').textContent='';statusBox.replaceChildren()}
 form.onsubmit=e=>{
-e.preventDefault()
-let name=nameField.value.trim(),link=urlField.value.trim(),info=note.value.trim()
-if(!name){$('#error').textContent='Напиши, что хочешь добавить.';nameField.focus();return}
-if(link){
-try{
-if(!/^[a-z]+:/i.test(link))link='https://'+link
-let u=new URL(link)
-if(!['https:','http:'].includes(u.protocol)||!u.hostname.includes('.')||u.username||u.password)throw Error()
-link=u.href
-}catch{details(true);$('#error').textContent='Проверь ссылку или оставь поле пустым.';urlField.focus();return}
+ e.preventDefault()
+ let name=nameField.value.trim(),link=urlField.value.trim(),info=note.value.trim()
+ if(!name){$('#error').textContent='Напиши, что хочешь добавить.';nameField.focus();return}
+ if(link){
+ link=safeURL(link)
+ if(!link){details(true);$('#error').textContent='Проверь ссылку или оставь поле пустым.';urlField.focus();return}
+ }
+ let x={name,link,note:info,fav:editing?.fav||false,done:false}
+ if(editing)items[items.indexOf(editing)]=x
+ else items.push(x)
+ shower($('#add'));hug();resetForm();changed()
 }
-let x={name,link,note:info,fav:editing?.fav||false}
-if(editing)items[items.indexOf(editing)]=x
-else items.push(x)
-resetForm();changed()
+$('#again').onclick=()=>{$('#done').hidden=true;$('#editor').hidden=false;draw();window.scrollTo(0,0)}
+function copyOption(msg){
+ $('#copy').hidden=false
+ $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(msg);statusBox.textContent='Скопировано. Теперь вставь список в наш чат.'}catch{let area=el('textarea');area.value=msg;area.readOnly=true;statusBox.replaceChildren(area);area.select()}}
 }
-$('#again').onclick=()=>{$('#done').hidden=true;$('#editor').hidden=false;draw();nameField.focus()}
 send.onclick=async()=>{
-if(editing||[nameField,urlField,note].some(e=>e.value.trim())){
-$('#error').textContent=editing?'Сохрани правки перед отправкой.':'Сначала добавь желание в список или очисти поле.'
-$('#cancel').hidden=false;form.scrollIntoView({block:'center'});return
-}
-let msg='Мои новогодние желания 🎄\n\n'+items.map((x,i)=>[(i+1)+'. '+x.name+(x.fav?' ❤️ Очень хочу':''),x.note,x.link].filter(Boolean).join('\n')).join('\n\n')
-if(msg.length>16000){statusBox.textContent='Список слишком длинный. Сократи ссылки или отправь часть желаний отдельно.';return}
-let controls=[...document.querySelectorAll('#editor button,input,textarea')]
-controls.forEach(b=>b.disabled=true);statusBox.textContent='Отправляю…'
-try{
-let response=await fetch('https://zagadai-podarok-m8k25.chmylae-3620.chatgpt.site/letters',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain'},body:JSON.stringify({ref,msg}),signal:AbortSignal.timeout(16000)})
-if(!response.ok||!(await response.json()).saved)throw Error()
-sent=true;save();$('#editor').hidden=true;$('#done').hidden=false;statusBox.textContent='';$('#done h1').focus();window.scrollTo(0,0)
+ if(pending()){
+ $('#error').textContent=editing?'Сохрани правки перед отправкой.':'Добавь желание в список или очисти поле.'
+ $('#cancel').hidden=false;form.scrollIntoView({block:'center'});return
+ }
+ let list=active(),msg='Мой вишлист 💌\n\n'+(list.length?list.map((x,i)=>[(i+1)+'. '+x.name+(x.fav?' ❤️ Очень хочу':''),x.note,x.link].filter(Boolean).join('\n')).join('\n\n'):'Сейчас список желаний пуст.')
+ if(msg.length>16000){statusBox.textContent='Список слишком длинный. Можно скопировать его и прислать мне в чат.';copyOption(msg);return}
+ let controls=[...document.querySelectorAll('#editor button,input,textarea')]
+ busy=true;controls.forEach(b=>b.disabled=true);statusBox.textContent='Отправляю…'
+ try{
+ let response=await fetch('https://zagadai-podarok-m8k25.chmylae-3620.chatgpt.site/letters',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain'},body:JSON.stringify({ref,msg}),signal:AbortSignal.timeout(16000)})
+ if(!response.ok||!(await response.json()).saved)throw Error()
+ sent=true;wasSent=true;save();$('#editor').hidden=true;$('#done').hidden=false;statusBox.textContent='';window.scrollTo(0,0);$('#done h1').focus({preventScroll:true});hug();shower($('#done h1'),32)
  }catch{
-statusBox.textContent='Не удалось подтвердить доставку. Попробуй ещё раз или скопируй список и пришли мне в чат.'
-$('#copy').hidden=false
-$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(msg);statusBox.textContent='Скопировано. Теперь вставь список в наш чат.'}catch{let area=el('textarea');area.value=msg;area.readOnly=true;statusBox.replaceChildren(area);area.select()}}
-}
-finally{controls.forEach(b=>b.disabled=false);send.disabled=sent}
+ statusBox.textContent='Не удалось подтвердить доставку. Попробуй ещё раз или пришли мне список в чат.'
+ copyOption(msg)
+ }
+ finally{busy=false;controls.forEach(b=>b.disabled=false);send.disabled=sent}
 }
 details(false);draw()
 </script></html>
