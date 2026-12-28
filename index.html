@@ -53,6 +53,117 @@ a{color:#19644c}
 <defs><radialGradient id="glow"><stop stop-color="#ffddaa" stop-opacity=".55"/><stop offset="1" stop-color="#ffddaa" stop-opacity="0"/></radialGradient>
 <g id="pine"><path fill="currentColor" d="M0 0L-40 103 -22 98 -65 174 -39 169 -95 266Q0 244 95 266L43 169 65 174 22 98 40 103Z"/><path fill="#e8f7f4" d="M0 0L-40 103Q-34 111 -16 95Q0 103 9 77L40 103ZM-29 110L-65 174Q-54 184 -25 157Q-6 169 4 140L24 159 9 113Q-7 138 -29 110M-50 182L-95 266Q-83 275 -50 247Q-35 258 -10 223L9 240 -4 191Q-26 213 -50 182"/></g>
 </defs></svg></div>
+<style>
+html.loving{overflow:hidden}
+.loving main{visibility:hidden}
+#love{position:fixed;inset:0;z-index:50;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 58%,#fde5bb36,transparent 52%),linear-gradient(170deg,#092531,#145253 60%,#94c6b2);color:#fffaf0;transition:opacity .56s ease}
+#love.fade{opacity:0;pointer-events:none}
+#skip{position:absolute;z-index:3;top:max(16px,env(safe-area-inset-top));right:16px;padding:10px 16px;background:#ffffff13;color:white;border:1px solid #ffffff55;font-size:14px;border-radius:24px}
+#love .stage{width:min(100vw,76svh,570px);position:relative;z-index:2}
+#love .scene{width:100%;height:auto;overflow:visible}
+#love .glitter{position:absolute;border-radius:50%;background:#fffcdf;animation:drift linear infinite}
+@keyframes drift{from{transform:translate(0,-7vh)}to{transform:translate(30px,110vh)}}
+#love .walk{animation:walkIn 1.8s cubic-bezier(.2,.7,.38,1) both}
+#love .waddle{transform-origin:0 54px;animation:waddle .36s ease-in-out 4,lean .65s 1.48s ease-in-out forwards}
+@keyframes walkIn{from{transform:translateX(-250px)}to{transform:translateX(0)}}
+@keyframes waddle{0%,100%{transform:rotate(0)}25%{transform:translateY(-5px) rotate(6deg)}75%{transform:translateY(-4px) rotate(-6deg)}}
+@keyframes lean{0%{transform:rotate(0)}65%{transform:rotate(9deg)}100%{transform:rotate(7deg)}}
+#love .eyes{animation:blink .26s .95s both,closeEyes .24s 1.9s forwards}
+@keyframes blink{50%{transform:scaleY(.1)}}@keyframes closeEyes{to{opacity:0}}
+#love .smile{animation:appear .14s 2s both}
+#love .letter{animation:lift 1.05s 1.74s cubic-bezier(.25,.75,.32,1) both}
+@keyframes lift{0%{transform:translateY(155px) scale(.12) rotate(-18deg);opacity:0}28%{opacity:1}75%{transform:translateY(-7px) scale(1.06) rotate(4deg)}100%{transform:none}}
+#love .flap{animation:unfold .36s 2.64s ease-in forwards;transform-origin:0 -34px}
+@keyframes unfold{to{transform:scaleY(-1)}}
+#love .seal{animation:vanish .22s 2.55s both}
+@keyframes vanish{to{opacity:0;transform:scale(.15)}}
+#love .paper{animation:letterUp .74s 2.97s cubic-bezier(.22,.91,.28,1.12) both}
+@keyframes letterUp{0%{transform:translateY(109px) scaleY(.28);opacity:0}30%{opacity:1}100%{transform:none}}
+#love .paper{transform-origin:0 -118px}
+#love .message{animation:appear .38s 3.22s both}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+#love .fly{animation:fly 2.75s cubic-bezier(.19,.67,.38,.98) both}
+@keyframes fly{0%{opacity:0;transform:translate(0,0) scale(.2)}15%{opacity:1}74%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(var(--s))}}
+#love .beat{animation:thump .92s 3.5s ease-in-out infinite}
+@keyframes thump{0%,40%,100%{transform:scale(1)}16%{transform:scale(1.24)}28%{transform:scale(1.07)}}
+</style>
+<div id="love" hidden>
+<button id="skip" type="button">Пропустить</button>
+<div class="stage" aria-hidden="true">
+<svg class="scene" viewBox="0 0 420 520">
+<defs>
+<path id="tinyheart" d="M0 11C-5 6-16 0-11-8Q-6-14 0-6Q6-14 11-8C16 0 5 6 0 11"/>
+<g id="little">
+<ellipse rx="54" ry="72" fill="#14283a"/>
+<ellipse cy="13" rx="43" ry="55" fill="#fff3d9"/>
+<path fill="#fff7eb" d="M3 -33C-15 -66-55 -19-26 3Q3 22 35 2C57-11 32-65 3-33"/>
+<ellipse cx="-23" cy="-4" rx="9" ry="5" fill="#ffa096"/><ellipse cx="34" cy="-4" rx="8" ry="5" fill="#ffa096"/>
+<path fill="#ff9e31" d="M-2-7Q7-14 17-7Q8 6-2-7"/>
+<path d="M-39 66q16-17 33 0m17 0q16-17 33 0" stroke="#ffb643" stroke-width="11" fill="none" stroke-linecap="round"/>
+<path d="M-43 12Q-80 61-36 44L-24 23M46 12Q75 56 36 44L24 23" fill="#193249"/>
+<path d="M-43 9Q-4 29 45 10" fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round"/>
+<path d="M-27 14L-38 42" stroke="currentColor" stroke-width="14" stroke-linecap="round"/>
+<path d="M-48-39Q-33-91 20-80L46-45Q-7-54-48-39" fill="currentColor"/>
+<path d="M-48-39Q-9-57 46-45" stroke="#fff9ee" stroke-width="13" fill="none" stroke-linecap="round"/>
+<circle cx="19" cy="-80" r="12" fill="#fff9ee"/>
+</g></defs>
+<ellipse cx="210" cy="463" rx="193" ry="29" fill="#d4eee8"/><ellipse cx="210" cy="456" rx="189" ry="24" fill="#f5fffa"/>
+<ellipse cx="210" cy="461" rx="128" ry="10" fill="#c5dedb"/>
+<g id="pair"></g>
+<g transform="translate(210 229)">
+<g id="hearts"></g>
+<g class="letter">
+<rect x="-94" y="-34" width="188" height="103" rx="10" fill="#a43951"/>
+<path class="flap" d="M-94-34H94L8 27Q0 33-8 27Z" fill="#f99aaa"/>
+<g class="paper">
+<rect x="-84" y="-158" width="168" height="202" rx="10" fill="#fff8e8"/>
+<rect x="-77" y="-151" width="154" height="185" rx="7" stroke="#e2bca4" fill="none" stroke-dasharray="4 4"/>
+<g class="message" text-anchor="middle" fill="#164d43">
+<g transform="translate(0 -125)"><use class="beat" href="#tinyheart" fill="#e74865"/></g>
+<text y="-86" font-family="Georgia,serif" font-style="italic" font-weight="bold" font-size="26">Жаным,</text>
+<text y="-57" font-family="Georgia,serif" font-style="italic" font-size="22">я люблю тебя!</text>
+</g></g>
+<path d="M-94-34L0 22L94-34V58Q94 69 82 69H-82Q-94 69-94 58Z" fill="#ef637a"/>
+<path d="M-94 62L-8 4Q0-2 8 4L94 62Q94 69 82 69H-82Q-94 69-94 62" fill="#fa8996"/>
+<g class="seal"><path d="M-94-34H94L8 27Q0 33-8 27Z" fill="#ffadb4"/><g transform="translate(0 23)"><use href="#tinyheart" fill="#fff5db"/></g></g>
+</g></g></svg></div></div>
+<script>
+;(()=>{
+const box=document.getElementById('love'),key='wish-love-opened-v1'
+let storage
+try{storage=localStorage;if(storage.getItem(key)){box.remove();return}storage.setItem(key,'1')}
+catch{try{if(sessionStorage.getItem(key)){box.remove();return}sessionStorage.setItem(key,'1')}catch{}}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){box.remove();return}
+const root=document.documentElement
+box.hidden=false;root.classList.add('loving')
+for(let i=0;i<64;i++){
+ const dot=document.createElement('span'),s=1+Math.random()*4
+ dot.className='glitter'
+ dot.style.cssText='top:0;left:'+Math.random()*100+'%;width:'+s+'px;height:'+s+'px;opacity:'+(Math.random()*.75+.15)+';animation-duration:'+(4+Math.random()*7)+'s;animation-delay:-'+Math.random()*12+'s'
+ box.append(dot)
+}
+const pair=document.getElementById('pair')
+for(let i=0;i<2;i++){
+pair.insertAdjacentHTML('beforeend','<g transform="translate('+(i?273:147)+' 390) scale('+(i?-1:1)+' 1)" color="'+(i?'#eb6685':'#22987d')+'"><g class="walk"><g class="waddle"><use href="#little"/><g transform="translate(5 -15)"><g class="eyes" fill="#182535"><ellipse cx="-15" rx="4" ry="6"/><ellipse cx="16" rx="4" ry="6"/></g><path class="smile" d="M-21 0q6-8 12 0M10 0q6-8 12 0" fill="none" stroke="#14283a" stroke-width="3" stroke-linecap="round"/></g></g></g></g>')
+}
+for(let i=0;i<24;i++){
+let x=(i%2?1:-1)*(105+Math.random()*140),y=-45-Math.random()*260
+document.getElementById('hearts').insertAdjacentHTML('beforeend','<use href="#tinyheart" class="fly" fill="'+['#f99aab','#ffe3a0','#fff3df','#ff6682'][i%4]+'" style="--x:'+x+'px;--y:'+y+'px;--s:'+(.35+Math.random())+';--r:'+(Math.random()*66-33)+'deg;animation-delay:'+(2.82+Math.random()*1.34)+'s"/>')
+}
+let ended=false
+function finish(){
+ if(ended)return;ended=true;root.classList.remove('loving');box.classList.add('fade')
+ document.removeEventListener('keydown',escape)
+ setTimeout(()=>box.remove(),590)
+}
+function escape(e){if(e.key==='Escape')finish()}
+document.addEventListener('keydown',escape)
+document.getElementById('skip').onclick=finish
+setTimeout(finish,6100)
+})()
+</script>
+
+
 <main>
 <svg id="bird" viewBox="0 0 200 152" aria-hidden="true">
 <g stroke-linejoin="round">
